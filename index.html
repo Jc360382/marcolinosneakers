@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcolino Sneakers</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+header{
+    background:#000;
+    color:#fff;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    margin:0;
+}
+
+nav a{
+    color:white;
+    margin:0 10px;
+				    text-:none;
+}
+
+.login{
+    background:#111;
+    padding:20px;
+    text-align:center;
+}
+
+.login input{
+    padding:8px;
+    margin:5px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-size:18px;
+    font-weight:bold;
+}
+
+button{
+    background:black;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#333;
+}
+
+.cart{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:black;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.cart-box{
+    position:fixed;
+    right:20px;
+    bottom:90px;
+    background:white;
+    width:300px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.3);
+    display:none;
+}
+
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Marcolino Sneakers</h1>
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Masculino</a>
+        <a href="#">Feminino</a>
+        <a href="#">Contato</a>
+    </nav>
+</header>
+
+<div class="login">
+    <h3>Login</h3>
+    <input type="text" placeholder="Usuário">
+    <input type="password" placeholder="Senha">
+    <button>Entrar</button>
+</div>
+
+<section class="container">
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200">
+    <h3>Nike Air Max</h3>
+    <p class="price">R$ 399,90</p>
+    <button onclick="addCart('Nike Air Max - R$399,90')">Adicionar ao Carrinho</button>
+</div>
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200">
+    <h3>Adidas Ultraboost</h3>
+    <p class="price">R$ 499,90</p>
+    <button onclick="addCart('Adidas Ultraboost - R$499,90')">Adicionar ao Carrinho</button>
+</div>
+
+<div class="card">
+    <img src="https://via.placeholder.com/300x200">
+    <h3>Puma Street</h3>
+    <p class="price">R$ 299,90</p>
+    <button onclick="addCart('Puma Street - R$299,90')">Adicionar ao Carrinho</button>
+</div>
+
+</section>
+
+<div class="cart" onclick="toggleCart()">🛒</div>
+
+<div class="cart-box" id="cartBox">
+    <h3>Seu Carrinho</h3>
+    <ul id="cartList"></ul>
+    <button onclick="checkout()">Finalizar Compra (Pix)</button>
+    <button onclick="whatsapp()">Comprar via WhatsApp</button>
+</div>
+
+<footer>
+    © 2026 Marcolino Sneakers - Todos os direitos reservados
+</footer>
+
+<script>
+let cart = [];
+
+function addCart(item){
+    cart.push(item);
+    alert("Produto adicionado ao carrinho!");
+}
+
+function toggleCart(){
+    let box = document.getElementById("cartBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+    document.getElementById("cartList").innerHTML = cart.map(i => "<li>"+i+"</li>").join("");
+}
+
+function checkout(){
+    alert("Chave Pix: 24082360883 joao.luciana99@gmal.com");
+}
+
+function whatsapp(){
+    let mensagem = "Olá, gostaria de fazer uma comprar!: " + cart.join(", ");
+    window.open("https://wa.me/5511977824417?text=" + encodeURIComponent(mensagem));
+}
+</script>
+
+</body>
+</html>
